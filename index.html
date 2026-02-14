@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ARIRANG ❤️</title>
+
+    <!-- Gothic (Catholic style) font -->
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Dancing+Script&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, black, #2b0000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            color: #800020;
+        }
+
+        /* Elegant spiral-like frame */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 95%;
+            height: 90%;
+            border: 8px double black;
+            border-radius: 40px;
+            box-shadow: 0 0 30px black inset;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-style: italic;
+            font-size: 2.5rem;
+            z-index: 2;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-top: 10px;
+            z-index: 2;
+        }
+
+        .heart-button {
+            margin-top: 40px;
+            width: 120px;
+            height: 120px;
+            background: red;
+            transform: rotate(-45deg);
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        .heart-button::before,
+        .heart-button::after {
+            content: "";
+            width: 120px;
+            height: 120px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart-button::before {
+            top: -60px;
+            left: 0;
+        }
+
+        .heart-button::after {
+            left: 60px;
+            top: 0;
+        }
+
+        #bangtan {
+            display: none;
+            font-family: 'UnifrakturCook', cursive;
+            font-size: 3rem;
+            margin-top: 40px;
+            color: #8b0000;
+            z-index: 2;
+        }
+
+        /* Flowing hearts */
+        .flow-heart {
+            position: absolute;
+            font-size: 25px;
+            animation: flow 6s linear infinite;
+        }
+
+        @keyframes flow {
+            from {
+                transform: translateX(-10vw);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(110vw);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MY LOVE SONG IS ARIRANG 💜</h1>
+    <h2>What is your love song?</h2>
+
+    <div class="heart-button" onclick="showBangtan()"></div>
+
+    <div id="bangtan">BANGTAN IS BACK</div>
+
+    <script>
+        function showBangtan() {
+            document.getElementById("bangtan").style.display = "block";
+        }
+
+        // Create flowing red & black hearts
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.classList.add("flow-heart");
+            heart.innerHTML = Math.random() > 0.5 ? "❤️" : "🖤";
+            heart.style.top = Math.random() * 100 + "vh";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 800);
+    </script>
+
+</body>
+</html>
